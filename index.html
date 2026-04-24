@@ -1,0 +1,1811 @@
+
+TOA
+/
+Claude finished the response
+You said: i want to build a html prototype for toa.
+i want to build a html prototype for toa. let me tell u what to build first
+
+Claude responded: Go ahead!
+
+Thought process
+Thought process
+Go ahead! I'm listening.
+
+You said: Preparation Phase
+Preparation Phase
+A1 — Programme Creation
+
+Any IO can create a programme within an internship cycle (e.g. JC June 2027)
+One cycle can have multiple programmes running simultaneously
+IO configures:
+
+Programme details (fields TBD — Section 11)
+Opening trigger — manual (IO opens manually) or auto (system opens once all projects DCE-approved)
+Area of interest fixed list — system-wide, configured by IO
+Hard criteria — mandatory eligibility rules e.g. nationality, internship category
+Soft criteria — preferred but flexible rules e.g. minimum GPA Hard Criteria Change Rules:
+
+IO can change hard criteria mid-cycle
+System displays warning showing number of affected applicants in screening
+IO must enter mandatory justification before confirming
+Change logged in audit trail with timestamp and IO name
+Change applies going forward only — previously auto-rejected applicants not reinstated
+Soft Criteria Change Rules:
+
+IO can change soft criteria mid-cycle
+System re-evaluates applications in screening stage only
+Applications already beyond screening stage not affected
+Programme Status States:
+
+Draft
+Pending Projects
+Projects Under Review
+Pending DCE Approval
+Ready
+Open
+Closed
+Completed
+A2 — Project Creation
+A2.1 — IO Triggers Project Request
+
+IO triggers project request through the programme to AD (P&C)
+PC Heads notified by system at trigger point
+IO sets response deadline for AD (P&C) with configurable auto-reminders
+A2.2 — AD (P&C) Uploads Approved Project List
+
+AD (P&C) receives request in system
+Goes offline to consolidate projects with mentors, obtain PC Head approval and security clearance
+Uploads approved project list into system including:
+Project details and mentor details (fields TBD — Section 11)
+Mandatory email attachments as proof of PC Head approval and security clearance
+Mentor accounts provisioned at upload stage, scoped to their specific projects only
+A2.3 — IO Reviews Project List
+
+IO reviews uploaded project list and supporting attachments
+IO routes project list to DCE for approval
+A2.4 — DCE Approval
+
+DCE receives configurable auto-reminders for pending approvals, no hard deadline
+DCE reviews projects individually or in batch
+DCE can partially approve within same batch
+If approved → programme moves to Ready status, proceeds to next phase
+If rejected → routed back to IO
+
+IO edits and resubmits, or routes to AD (P&C) for input if needed
+IO then resubmits to DCE
+No limit on rejection/resubmission rounds
+No escalation mechanism Project Status States:
+
+Pending
+Pending DCE Approval
+Approved
+Rejected
+Active
+Filled
+Expired
+Cancelled
+this is the flow, but i also want to have an io dashboard page, dont build anything first, ask me to confirm before u build
+
+Show more
+Claude responded: Got it!
+
+Thought process
+Thought process
+Got it! Here's what I'm planning to build — let me know if anything needs adjusting before I start.
+
+Pages / Screens:
+
+IO Dashboard — overview of active cycles, programmes, pending actions (project requests, DCE approvals, criteria changes, etc.)
+Programme Creation flow (A1) — form to create a programme within a cycle, configure opening trigger, area of interest, hard criteria, soft criteria; programme status states visible
+Hard/Soft Criteria Change flow — mid-cycle criteria editing with the warning modal (affected applicant count + mandatory justification for hard criteria changes)
+Project Request flow (A2.1–A2.4) — IO triggering a project request to AD(P&C), AD uploading approved project list with attachments, IO reviewing and routing to DCE, DCE approving/rejecting (individually or batch), rejection → resubmission loop
+Programme & Project status trackers — visual status pills/badges reflecting the state machines you described
+Format: Single HTML file with sidebar navigation, so all screens are explorable in one prototype.
+
+Assumptions:
+
+Prototype only — no real backend, all state is in-memory/simulated
+"Fields TBD" sections will show placeholder fields
+IO perspective as the primary user role (with simulated DCE/AD views)
+Does this match what you had in mind? Anything to add, remove, or change before I build?
+
+You said: the IO dashboard keep it simple, they will have cards or widgets at the top to show them statistics.
+the IO dashboard keep it simple, they will have cards or widgets at the top to show them statistics. IO should be able to toggle between programmes.
+
+Total applications
+Applicants eligibile for projet matching
+interviews in progress
+Successfully Matched
+Offers made
+Offers accepted
+Withdrawn/Rejected below that can be just outstanding items? or what should be there?
+Claude responded: Outstanding items makes sense — think of it as the IO's action queue.
+
+Thought process
+Thought process
+Outstanding items makes sense — think of it as the IO's action queue. Based on the flow you described, it could cover things like:
+
+Outstanding Items (things needing IO action)
+
+Projects pending your review (uploaded by AD, waiting to be routed to DCE)
+DCE rejections to action (projects sent back, needs editing or re-routing)
+Deadline alerts — AD(P&C) response deadlines approaching or overdue
+Criteria change requests pending justification
+Then below that, maybe a Recent Activity feed — a lightweight audit trail showing the last few things that happened on the programme (e.g. "DCE approved 3 projects", "AD uploaded project list", "Hard criteria changed by [IO name]"). This way the IO has both a forward-looking action list and a backward-looking log in one view.
+
+So the structure would be:
+
+Stats cards (your 7 metrics, toggleable by programme)
+Outstanding Items — action queue, things the IO needs to do
+Recent Activity — last N events on the programme
+Does that work, or would you rather keep it even simpler and drop the Recent Activity section?
+
+You said: drop the recent activity.
+drop the recent activity. what are the sidebar options. we should simulate ourselves as an IO, logging into the system. usually an IO has its own internship category to manage. like i as an IO i only manage undergraduates, so my programmes that i would select are usually only UG programmes, but i can still view other programmes if i want
+
+Claude responded: Based on the flows you've described, here's what I'd suggest for the sidebar:
+
+Thought process
+Thought process
+Based on the flows you've described, here's what I'd suggest for the sidebar:
+
+Primary Navigation
+
+Dashboard — the stats + outstanding items view
+Programmes — list of all programmes; IO's own (UG) highlighted/defaulted, but can browse others
+Projects — projects within the selected programme (request, review, track status)
+Applications — applicant list, screening, eligibility status
+Criteria — manage hard/soft criteria for the programme
+Secondary / Bottom
+
+Audit Log — timestamped record of changes (criteria edits, approvals, etc.)
+Settings — programme configuration, opening trigger, areas of interest
+Profile — logged-in IO identity (name, internship category: Undergraduate)
+Programme Switcher — I'd put this at the top of the sidebar or as a persistent dropdown near the top of every page, not buried in a menu. It shows your programmes first (UG), then a "View all programmes" option.
+
+The idea is that most of the navigation is within the context of a selected programme, so switching programme is always accessible.
+
+Does this structure work? Once you confirm I'll lock in the full scope and build it all out.
+
+You said: when i swtich programme, the 7 cards statistics should change becuase it is the programme statsitics
+when i swtich programme, the 7 cards statistics should change becuase it is the programme statsitics
+
+Claude responded: Yes, exactly — the stats cards are programme-scoped, so switching programme refreshes all 7 numbers to reflect that programme's data.
+Yes, exactly — the stats cards are programme-scoped, so switching programme refreshes all 7 numbers to reflect that programme's data. Each programme has its own independent set of metrics.
+
+Anything else to tweak, or are you happy for me to go ahead and build?
+
+You said: will u be building the creation of programme flow and creation of project flow?
+will u be building the creation of programme flow and creation of project flow?
+
+Claude responded: Yes, that was my original plan — both flows included.
+Yes, that was my original plan — both flows included. To confirm the full scope:
+
+IO Dashboard
+
+Programme switcher (UG programmes defaulted, can view others)
+7 stats cards (update on programme switch)
+Outstanding items action queue
+Programme Creation (A1)
+
+Create programme within a cycle
+Configure opening trigger, area of interest, hard/soft criteria
+Programme status states
+Criteria Change (mid-cycle)
+
+Hard criteria change → warning modal with affected applicant count + mandatory justification
+Soft criteria change → re-evaluation notice
+Project Flow (A2)
+
+IO triggers project request to AD(P&C), sets response deadline
+AD uploads approved project list + attachments
+IO reviews and routes to DCE
+DCE approves/rejects (batch or individual)
+Rejection → IO edits → resubmits loop
+All in one HTML file with sidebar navigation, simulated as an IO (Undergraduate category).
+
+Shall I go ahead and build this?
+
+You said: before that what are some programmes u will come up with?
+before that what are some programmes u will come up with?
+
+Claude responded: Based on the context (internship cycles, categories, Singapore public sector feel), here's what I'm thinking:
+
+Thought process
+Thought process
+Based on the context (internship cycles, categories, Singapore public sector feel), here's what I'm thinking:
+
+The logged-in IO's programmes (Undergraduate)
+
+UG Internship — Jan 2027
+UG Internship — Jun 2027
+Other programmes (visible but not their primary)
+
+JC Internship — Jun 2027
+Polytechnic Internship — Mar 2027
+ITE Internship — Jan 2027
+Each would be in a different status state so we can demonstrate the full status lifecycle (e.g. one in Draft, one Open, one Completed, etc.)
+
+Do these categories and naming conventions match what TOA actually uses, or should I adjust them?
+
+You said: no need ITE.
+no need ITE. UG Internship (May-Aug 2027), JC Internship (Jun 2027), JC Internship (Dec 2027), Polytechnic Internship (Nov -Mar 2027)
+
+Claude responded: Got it!
+Got it! So the programmes will be:
+
+The logged-in IO's programmes (Undergraduate)
+
+UG Internship (May–Aug 2027)
+Other programmes (viewable)
+
+JC Internship (Jun 2027)
+JC Internship (Dec 2027)
+Polytechnic Internship (Nov–Mar 2027)
+And each will have a different status so we can show the full range. Ready to build now?
+
+You said: yes
+yes
+
+Claude responded: Here's your prototype!
+
+Used 3 tools, loaded tools, read a file
+Used 3 tools, loaded tools, read a file
+Here's your prototype!
+
+View TOA Prototype
+
+Here's what's fully interactive:
+
+Dashboard — 7 stats cards that update when you switch between the 4 programmes. UG has real data, JC Dec and Poly show zeroes since they haven't opened yet. Outstanding items reflect each programme's current state.
+
+Programmes — Toggle between "My Programmes" and "All Programmes". Click View on any row to jump to that programme's dashboard.
+
+Projects — Shows all 10 UG projects with status tabs (All / Rejected / Pending DCE / Approved). Rejected projects show DCE feedback inline. Click Resubmit to go through the resubmission flow with routing options.
+
+Criteria — View hard/soft criteria and areas of interest. Edit either — hard criteria change triggers the warning modal with affected applicant count and mandatory justification field (logged to audit trail).
+
+Create Programme — 3-step flow: details → criteria setup → review & confirm.
+
+Project Workflow — Full 4-step flow: IO triggers request → AD(P&C) uploads projects + attachments → IO reviews and routes → DCE approves/rejects (individually or batch).
+
+Audit Log — Pre-populated with realistic history. Resubmitting projects and changing hard criteria both add entries live.
+
+
+Toa prototype
+Code · HTML
+
+
+Firefox
+
+You said: not bad, for the criteria setting dont give it so much flexibility.
+not bad, for the criteria setting dont give it so much flexibility. for the criterias lets limit it to a pool of criteria first:
+
+Nationality
+GPA
+Internship Category
+Year of Study
+Subject Grades
+the input for these should not all be free text, like nationality maybe a dropdown list? or if just Singaporean, Singaporean PR, Foreigner?
+
+Internship Category dropdown list:
+Undergraduate
+Polytechnic
+JC
+Post JC/Poly
+YDSP
+DSTA UG Scholars
+DSTA Merit Scholars
+
+Remove the area of interest for the programme part also, area of interest should be for the applicants to indicate in their application form. And on IO side, area of interest is at project level not programme
+
+Show more
+Claude responded: Good feedback.
+
+Thought process
+Thought process
+Good feedback. Let me refactor the criteria system to use structured inputs from a fixed pool, and remove AOI from the programme level.
+
+
+Read 4 files, searched 2 patterns
+Read 4 files, searched 2 patterns
+Now let me read the create programme step 2 section:
+
+
+Read a file
+Read a file
+Good, I have a clear picture. Now I'll make all the changes:
+
+Replace the data structures
+Rewrite renderCriteria() — structured rows, no AOI card
+Rewrite the criteria modal — structured form inputs per criterion type
+Rewrite create programme step 2 — structured criteria, no AOI
+
+Edited 2 files
+Edited 2 files
+Now replace the criteria modal and save functions:
+
+
+Edited a file
+Edited a file
+Now replace create programme step 2 — remove AOI, use structured criteria form:
+
+
+Edited a file
+Edited a file
+Now update the Review step to remove "Areas of Interest" from the summary and also clean up the addNewCriteria function which is now unused:
+
+
+Edited a file
+Edited a file
+Now remove the now-unused addNewCriteria function:
+
+
+Edited a file
+Edited a file
+Also remove the unused .ctag-aoi CSS class since AOI is gone from programme level:
+
+
+Edited a file
+Edited a file
+Done! View updated prototype
+
+Here's what changed:
+
+Criteria Page — now shows structured rows (Criterion | Value) instead of free-text tags. No more AOI card. Pre-configured with Nationality → Singaporean/Singaporean PR, Internship Category → Undergraduate, Year of Study → Min Year 2 as hard criteria, and GPA 3.5 + Subject Grades as soft.
+
+Edit Criteria Modal — replaced free-text input with 5 structured fields:
+
+Nationality → checkboxes (Singaporean / Singaporean PR / Foreigner)
+Internship Category → checkboxes from the full list (Undergraduate, Polytechnic, JC, Post JC/Poly, YDSP, DSTA UG Scholars, DSTA Merit Scholars)
+Year of Study → dropdown (Not set / Minimum Year 1–4)
+GPA → number field (leave blank = not required)
+Subject Grades → text field (leave blank = not required)
+Hard criteria edit still requires a justification before saving, which gets logged to the audit trail.
+
+Create Programme Step 2 — same structured form for both hard and soft criteria. AOI removed entirely from the programme flow.
+
+
+Toa prototype
+Code · HTML
+
+
+Firefox
+
+You said: for the programme criteria, should be flexibile.
+for the programme criteria, should be flexibile. for example as an IO i want to be able to add or remove the nationality criteria. this shouldnt be fixed. for example we give IOs 20 criteria to choose from, they have the flexibility to add or remove any of this and any combination. for this prototype just limit the pool to the ones i mentioned
+
+Claude responded: Got it — the criteria should feel like a pool you pick from, not a fixed form.
+
+Thought process
+Thought process
+Got it — the criteria should feel like a pool you pick from, not a fixed form. IOs add/remove criteria from the pool, and each criterion has its appropriate structured input. Let me redesign the modal to work that way.
+
+
+Edited a file
+Edited a file
+Now replace the full criteria modal system:
+
+
+Edited a file
+Edited a file
+Now update create programme step 2 to use the same pool-based inline UI, with separate state:
+
+
+Edited a file
+Edited a file
+Now add the CP state variables and helper functions before cpNext:
+
+
+Edited a file
+Edited a file
+Also update cpNext() to sync CP state before advancing, so values aren't lost when moving from step 2 to 3:
+
+
+Edited a file
+Edited a file
+And update the review step summary to count from the CP state instead of hardcoded values:
+
+
+Edited a file
+Edited a file
+Done! View updated prototype
+
+Here's what changed for criteria:
+
+Criteria Page (Edit modal) — now works as an add/remove pool. When you open "Edit Hard Criteria" or "Edit Soft Criteria", you see:
+
+Active Criteria — only the criteria currently configured, each with its structured input and a Remove button
+Add from criteria pool — chips for any criteria not yet added, click to add them instantly
+If all 5 are added, the pool area shows "All available criteria configured"
+Values are preserved if you add/remove other criteria mid-editing
+Hard criteria edit still requires a justification before saving
+Create Programme Step 2 — same add/remove experience, inline (no modal), with separate state for hard and soft. Values are preserved when navigating back and forth between steps.
+
+Inputs per criterion type:
+
+Nationality → checkboxes (Singaporean / Singaporean PR / Foreigner)
+Internship Category → checkboxes (full 7-item list)
+Year of Study → "Minimum" + dropdown (Year 1–4)
+GPA → "Minimum" + number field
+Subject Grades → free text (only one that makes sense as free text)
+
+Toa prototype
+Code · HTML
+
+
+Firefox
+
+
+
+
+
+Claude is AI and can make mistakes. Please double-check responses.
+Toa prototype · HTML
+
+
+Firefox
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOA — Internship Management System</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f4f6fb; color: #1a1a2e; }
+.app { display: flex; height: 100vh; overflow: hidden; }
+
+/* SIDEBAR */
+.sidebar { width: 256px; background: #0d2d4f; color: white; display: flex; flex-direction: column; flex-shrink: 0; }
+.sidebar-logo { padding: 22px 20px 18px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.sidebar-logo h1 { font-size: 22px; font-weight: 800; letter-spacing: 1px; color: #fff; }
+.sidebar-logo p { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 3px; letter-spacing: 0.3px; }
+.programme-switcher { padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.switcher-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.35); margin-bottom: 7px; }
+.programme-select-wrap { position: relative; }
+.programme-select { width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 7px; color: white; padding: 8px 30px 8px 10px; font-size: 12.5px; cursor: pointer; appearance: none; outline: none; }
+.programme-select option, .programme-select optgroup { background: #0d2d4f; color: white; }
+.programme-select-wrap::after { content: '▾'; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; color: rgba(255,255,255,0.5); pointer-events: none; }
+.status-tag { display: inline-flex; align-items: center; margin-top: 7px; }
+.sidebar-nav { flex: 1; padding: 10px 0; overflow-y: auto; }
+.nav-section { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.28); padding: 12px 20px 5px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 20px; font-size: 13px; color: rgba(255,255,255,0.65); cursor: pointer; border-left: 3px solid transparent; transition: all 0.15s; }
+.nav-item:hover { background: rgba(255,255,255,0.06); color: white; }
+.nav-item.active { background: rgba(255,255,255,0.1); color: white; border-left-color: #4a9eff; }
+.nav-item svg { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.8; }
+.nav-item.active svg { opacity: 1; }
+.nav-badge { margin-left: auto; background: #e53e3e; color: white; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 10px; }
+.sidebar-footer { padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.08); }
+.user-row { display: flex; align-items: center; gap: 10px; }
+.avatar { width: 33px; height: 33px; background: linear-gradient(135deg, #4a9eff, #2563eb); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.user-name { font-size: 13px; font-weight: 500; }
+.user-role { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 1px; }
+
+/* MAIN */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.topbar { background: white; border-bottom: 1px solid #e5e9f0; padding: 0 30px; height: 58px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+.topbar-title { font-size: 15px; font-weight: 700; color: #1a1a2e; }
+.topbar-actions { display: flex; gap: 8px; align-items: center; }
+.content { flex: 1; overflow-y: auto; padding: 26px 30px; }
+
+/* BUTTONS */
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 7px; font-size: 13px; font-weight: 500; cursor: pointer; border: none; transition: all 0.15s; white-space: nowrap; }
+.btn-primary { background: #0d2d4f; color: white; }
+.btn-primary:hover { background: #1a4070; }
+.btn-secondary { background: white; color: #374151; border: 1px solid #d5dae4; }
+.btn-secondary:hover { background: #f8fafc; }
+.btn-danger { background: #dc2626; color: white; }
+.btn-danger:hover { background: #b91c1c; }
+.btn-success { background: #059669; color: white; }
+.btn-success:hover { background: #047857; }
+.btn-sm { padding: 5px 11px; font-size: 12px; }
+.btn-xs { padding: 3px 8px; font-size: 11px; }
+
+/* STATUS PILLS */
+.pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.pill-draft { background: #f1f3f7; color: #6b7280; }
+.pill-pending { background: #fef3c7; color: #b45309; }
+.pill-review { background: #dbeafe; color: #1d4ed8; }
+.pill-ready { background: #d1fae5; color: #065f46; }
+.pill-open { background: #d1fae5; color: #065f46; }
+.pill-closed { background: #fee2e2; color: #991b1b; }
+.pill-completed { background: #f1f3f7; color: #374151; }
+.pill-approved { background: #d1fae5; color: #065f46; }
+.pill-rejected { background: #fee2e2; color: #991b1b; }
+.pill-active { background: #dbeafe; color: #1d4ed8; }
+.pill-filled { background: #ede9fe; color: #6d28d9; }
+.pill-pending-dce { background: #fef3c7; color: #b45309; }
+
+/* CARDS */
+.card { background: white; border-radius: 10px; border: 1px solid #e5e9f0; padding: 20px; }
+.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #f1f3f7; }
+.card-title { font-size: 13.5px; font-weight: 600; color: #1a1a2e; }
+
+/* STATS */
+.stats-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 11px; margin-bottom: 26px; }
+.stat-card { background: white; border-radius: 10px; border: 1px solid #e5e9f0; padding: 15px; cursor: default; }
+.stat-label { font-size: 10.5px; color: #6b7280; line-height: 1.35; margin-bottom: 10px; min-height: 28px; }
+.stat-value { font-size: 30px; font-weight: 800; color: #1a1a2e; line-height: 1; }
+.stat-card.blue .stat-value { color: #1d4ed8; }
+.stat-card.green .stat-value { color: #059669; }
+.stat-card.amber .stat-value { color: #d97706; }
+.stat-card.red .stat-value { color: #dc2626; }
+
+/* OUTSTANDING ITEMS */
+.outstanding-item { background: white; border-radius: 9px; border: 1px solid #e5e9f0; padding: 13px 16px; display: flex; align-items: center; gap: 13px; margin-bottom: 9px; }
+.oi-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.oi-icon.urgent { background: #fef2f2; }
+.oi-icon.warning { background: #fffbeb; }
+.oi-icon.info { background: #eff6ff; }
+.oi-body { flex: 1; min-width: 0; }
+.oi-title { font-size: 13px; font-weight: 600; color: #1a1a2e; }
+.oi-desc { font-size: 11.5px; color: #6b7280; margin-top: 2px; }
+
+/* TABLES */
+.table-wrap { background: white; border-radius: 10px; border: 1px solid #e5e9f0; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #f8fafc; padding: 9px 15px; text-align: left; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7280; border-bottom: 1px solid #e5e9f0; }
+td { padding: 11px 15px; font-size: 12.5px; color: #374151; border-bottom: 1px solid #f4f6fb; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f9fafc; }
+
+/* FORMS */
+.form-group { margin-bottom: 18px; }
+.form-label { font-size: 12.5px; font-weight: 500; color: #374151; margin-bottom: 6px; display: block; }
+.required { color: #dc2626; }
+.form-input { width: 100%; padding: 8px 11px; border: 1px solid #d5dae4; border-radius: 7px; font-size: 13px; color: #1a1a2e; outline: none; transition: border 0.15s; font-family: inherit; }
+.form-input:focus { border-color: #0d2d4f; box-shadow: 0 0 0 3px rgba(13,45,79,0.08); }
+textarea.form-input { resize: vertical; }
+.form-hint { font-size: 11px; color: #9ca3af; margin-top: 4px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+/* ALERTS */
+.alert { padding: 12px 15px; border-radius: 8px; font-size: 12.5px; margin-bottom: 16px; line-height: 1.5; }
+.alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+.alert-warning { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+.alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+.alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+
+/* STEPPER */
+.stepper { display: flex; align-items: center; margin-bottom: 26px; }
+.step { display: flex; align-items: center; gap: 8px; }
+.step-num { width: 27px; height: 27px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.step-num.done { background: #059669; color: white; }
+.step-num.active { background: #0d2d4f; color: white; }
+.step-num.idle { background: #e5e9f0; color: #9ca3af; }
+.step-label { font-size: 12px; font-weight: 500; white-space: nowrap; }
+.step-label.active { color: #0d2d4f; }
+.step-label.idle { color: #9ca3af; }
+.step-label.done { color: #059669; }
+.step-connector { flex: 1; height: 1px; background: #e5e9f0; margin: 0 10px; min-width: 20px; }
+
+/* CRITERIA TAGS */
+.criteria-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.ctag { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+.ctag-hard { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.ctag-soft { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+.ctag-remove { cursor: pointer; opacity: 0.5; font-size: 14px; line-height: 1; }
+.ctag-remove:hover { opacity: 1; }
+
+/* TABS */
+.tabs { display: flex; border-bottom: 2px solid #e5e9f0; margin-bottom: 18px; gap: 0; }
+.tab { padding: 9px 16px; font-size: 13px; font-weight: 500; color: #6b7280; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+.tab.active { color: #0d2d4f; border-bottom-color: #0d2d4f; }
+.tab:hover:not(.active) { color: #374151; }
+
+/* MODAL */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; z-index: 999; }
+.modal { background: white; border-radius: 12px; padding: 26px; width: 520px; max-width: 94vw; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+.modal-title { font-size: 16px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+.modal-subtitle { font-size: 12.5px; color: #6b7280; margin-bottom: 18px; }
+.modal-footer { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; padding-top: 16px; border-top: 1px solid #f1f3f7; }
+
+/* MISC */
+.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9ca3af; margin-bottom: 14px; }
+.breadcrumb a { color: #6b7280; cursor: pointer; }
+.breadcrumb a:hover { color: #0d2d4f; text-decoration: underline; }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }
+.section-title { font-size: 13.5px; font-weight: 700; color: #1a1a2e; }
+.page { display: none; }
+.page.active { display: block; }
+.empty-state { text-align: center; padding: 52px 20px; }
+.empty-icon { font-size: 42px; margin-bottom: 12px; }
+.empty-title { font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 5px; }
+.empty-text { font-size: 12.5px; color: #9ca3af; }
+.mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 11.5px; color: #6b7280; }
+.fw500 { font-weight: 500; }
+.dce-feedback-row td { background: #fef9f9 !important; padding: 8px 15px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ══════════════════════ SIDEBAR ══════════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <h1>TOA</h1>
+    <p>Internship Management System</p>
+  </div>
+
+  <div class="programme-switcher">
+    <div class="switcher-label">Active Programme</div>
+    <div class="programme-select-wrap">
+      <select class="programme-select" id="programmeSwitcher" onchange="switchProgramme(this.value)">
+        <optgroup label="My Programmes">
+          <option value="ug">UG Internship (May–Aug 2027)</option>
+        </optgroup>
+        <optgroup label="Other Programmes">
+          <option value="jc-jun">JC Internship (Jun 2027)</option>
+          <option value="jc-dec">JC Internship (Dec 2027)</option>
+          <option value="poly">Polytechnic Internship (Nov–Mar 2027)</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="status-tag"><span class="pill pill-open" id="progStatusPill">Open</span></div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <div class="nav-item active" id="nav-dashboard" onclick="navigate('dashboard')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </div>
+    <div class="nav-item" id="nav-programmes" onclick="navigate('programmes')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      Programmes
+    </div>
+    <div class="nav-item" id="nav-projects" onclick="navigate('projects')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      Projects
+      <span class="nav-badge" id="projBadge" style="display:none">3</span>
+    </div>
+    <div class="nav-item" id="nav-applications" onclick="navigate('applications')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      Applications
+    </div>
+    <div class="nav-item" id="nav-criteria" onclick="navigate('criteria')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      Criteria
+    </div>
+    <div class="nav-section">System</div>
+    <div class="nav-item" id="nav-auditlog" onclick="navigate('auditlog')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Audit Log
+    </div>
+    <div class="nav-item" id="nav-settings" onclick="navigate('settings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M5.34 18.66l-1.41 1.41M20 12h-2M6 12H4M19.07 19.07l-1.41-1.41M5.34 5.34L3.93 3.93M12 20v-2M12 6V4"/></svg>
+      Settings
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-row">
+      <div class="avatar">AL</div>
+      <div>
+        <div class="user-name">Alex Lim</div>
+        <div class="user-role">IO · Undergraduate</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════ MAIN ══════════════════════ -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="pageTitle">Dashboard</div>
+    <div class="topbar-actions" id="topbarActions"></div>
+  </div>
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="section-header">
+        <div class="section-title">Outstanding Items</div>
+      </div>
+      <div id="outstandingList"></div>
+    </div>
+
+    <!-- PROGRAMMES -->
+    <div class="page" id="page-programmes"></div>
+
+    <!-- PROJECTS -->
+    <div class="page" id="page-projects"></div>
+
+    <!-- APPLICATIONS -->
+    <div class="page" id="page-applications"></div>
+
+    <!-- CRITERIA -->
+    <div class="page" id="page-criteria"></div>
+
+    <!-- AUDIT LOG -->
+    <div class="page" id="page-auditlog"></div>
+
+    <!-- SETTINGS -->
+    <div class="page" id="page-settings"></div>
+
+    <!-- CREATE PROGRAMME -->
+    <div class="page" id="page-create-programme"></div>
+
+    <!-- PROJECT WORKFLOW -->
+    <div class="page" id="page-project-flow"></div>
+
+  </div>
+</main>
+</div>
+
+<!-- MODAL CONTAINER -->
+<div id="modalRoot"></div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════
+const PROGRAMMES = {
+  ug: {
+    name: 'UG Internship (May–Aug 2027)', category: 'Undergraduate',
+    status: 'Open', cycle: 'UG Cycle 2027', trigger: 'Manual',
+    stats: { total: 342, eligible: 187, interviews: 45, matched: 89, offersMade: 76, offersAccepted: 62, withdrawn: 23 },
+    outstanding: [
+      { type: 'urgent', icon: '⚠️', title: '3 projects rejected by DCE', desc: 'Action required — edit and resubmit to DCE', action: 'Review Projects', page: 'projects' },
+      { type: 'warning', icon: '🕐', title: 'AD(P&C) response deadline approaching', desc: 'Project request sent 10 Apr 2027 — deadline: 26 Apr 2027', action: 'View Projects', page: 'projects' },
+    ]
+  },
+  'jc-jun': {
+    name: 'JC Internship (Jun 2027)', category: 'Junior College',
+    status: 'Completed', cycle: 'JC Cycle 2027', trigger: 'Auto',
+    stats: { total: 215, eligible: 198, interviews: 0, matched: 145, offersMade: 140, offersAccepted: 132, withdrawn: 83 },
+    outstanding: []
+  },
+  'jc-dec': {
+    name: 'JC Internship (Dec 2027)', category: 'Junior College',
+    status: 'Draft', cycle: 'JC Cycle Dec 2027', trigger: 'Manual',
+    stats: { total: 0, eligible: 0, interviews: 0, matched: 0, offersMade: 0, offersAccepted: 0, withdrawn: 0 },
+    outstanding: [
+      { type: 'info', icon: 'ℹ️', title: 'Programme is in Draft', desc: 'Complete programme setup before triggering a project request', action: 'Configure', page: 'settings' }
+    ]
+  },
+  poly: {
+    name: 'Polytechnic Internship (Nov–Mar 2027)', category: 'Polytechnic',
+    status: 'Projects Under Review', cycle: 'Poly Cycle 2027', trigger: 'Auto',
+    stats: { total: 0, eligible: 0, interviews: 0, matched: 0, offersMade: 0, offersAccepted: 0, withdrawn: 0 },
+    outstanding: [
+      { type: 'warning', icon: '🕐', title: '12 projects pending your review', desc: 'Uploaded by AD(P&C) on 20 Apr 2027 — route to DCE when ready', action: 'Review Projects', page: 'projects' }
+    ]
+  }
+};
+
+const STATUS_PILL = {
+  'Draft': 'pill-draft', 'Pending Projects': 'pill-pending',
+  'Projects Under Review': 'pill-review', 'Pending DCE Approval': 'pill-pending-dce',
+  'Ready': 'pill-ready', 'Open': 'pill-open', 'Closed': 'pill-closed', 'Completed': 'pill-completed'
+};
+
+const PROJ_STATUS_PILL = {
+  'Pending': 'pill-draft', 'Pending DCE Approval': 'pill-pending-dce',
+  'Approved': 'pill-approved', 'Rejected': 'pill-rejected',
+  'Active': 'pill-active', 'Filled': 'pill-filled',
+  'Expired': 'pill-closed', 'Cancelled': 'pill-closed'
+};
+
+let projects = [
+  { id:'P001', title:'Data Analytics for Policy Research', mentor:'Dr. Tan Wei Ming', division:'Research & Analytics', status:'Rejected', dceComment:'Insufficient security clearance documentation. Please resubmit with updated clearance.' },
+  { id:'P002', title:'Digital Transformation Strategy', mentor:'Ms. Rachel Ng', division:'Digital Office', status:'Rejected', dceComment:'Project scope too broad for a 3-month internship. Please narrow the scope.' },
+  { id:'P003', title:'HR Process Automation', mentor:'Mr. Kevin Lau', division:'People & Culture', status:'Rejected', dceComment:'Please provide more detail on expected deliverables and success metrics.' },
+  { id:'P004', title:'Communications & Outreach Strategy', mentor:'Ms. Priya Menon', division:'Corporate Communications', status:'Approved', dceComment:null },
+  { id:'P005', title:'Budget Forecasting Model', mentor:'Mr. Jason Chua', division:'Finance', status:'Active', dceComment:null },
+  { id:'P006', title:'Stakeholder Engagement Framework', mentor:'Dr. Linda Ooi', division:'Strategy', status:'Pending DCE Approval', dceComment:null },
+  { id:'P007', title:'IT Infrastructure Review', mentor:'Mr. David Tan', division:'IT', status:'Pending DCE Approval', dceComment:null },
+  { id:'P008', title:'Sustainability Reporting', mentor:'Ms. Angela Yeo', division:'Corporate Affairs', status:'Active', dceComment:null },
+  { id:'P009', title:'Learning & Development Analytics', mentor:'Mr. Bernard Goh', division:'People & Culture', status:'Active', dceComment:null },
+  { id:'P010', title:'Customer Experience Study', mentor:'Ms. Sofia Rahman', division:'Customer Relations', status:'Filled', dceComment:null }
+];
+
+const APPLICATIONS = [
+  { id:'APP001', name:'Tan Jing Yi', uni:'NUS', course:'Business Administration', gpa:4.1, nation:'Singaporean', status:'Eligible', interest:'Data & Analytics' },
+  { id:'APP002', name:'Muhammad Faris', uni:'NTU', course:'Computer Science', gpa:4.3, nation:'Singaporean', status:'Eligible', interest:'Technology' },
+  { id:'APP003', name:'Chen Li Xuan', uni:'SMU', course:'Information Systems', gpa:3.7, nation:'PR', status:'Eligible', interest:'Digital Transformation' },
+  { id:'APP004', name:'Priyanka Arjunan', uni:'SUTD', course:'Engineering', gpa:3.5, nation:'Singaporean', status:'Screening', interest:'Technology' },
+  { id:'APP005', name:'Lim Jia Hui', uni:'NUS', course:'Psychology', gpa:3.2, nation:'Singaporean', status:'Rejected', interest:'People & Culture' },
+  { id:'APP006', name:'Kevin Wee', uni:'NTU', course:'Accountancy', gpa:4.0, nation:'Singaporean', status:'Matched', interest:'Finance' },
+  { id:'APP007', name:'Sarah Abdullah', uni:'SIM', course:'Business', gpa:3.8, nation:'Singaporean', status:'Interview', interest:'Strategy' },
+  { id:'APP008', name:'Ravi Krishnan', uni:'NUS', course:'Law', gpa:4.4, nation:'Singaporean', status:'Offer Made', interest:'Policy' }
+];
+
+let AUDIT_LOG = [
+  { ts:'24 Apr 2027, 10:34', actor:'Alex Lim (IO)', action:'Hard criteria updated', detail:'Changed nationality requirement. Affected 3 applicants in screening. Justification: Ministerial directive to include PRs.' },
+  { ts:'22 Apr 2027, 14:20', actor:'DCE Office', action:'3 projects rejected', detail:'Projects P001, P002, P003 rejected. Reasons provided per project.' },
+  { ts:'20 Apr 2027, 09:15', actor:'AD(P&C)', action:'Project list uploaded', detail:'10 projects submitted for IO review with supporting attachments.' },
+  { ts:'18 Apr 2027, 16:00', actor:'Alex Lim (IO)', action:'Projects routed to DCE', detail:'10 projects sent for DCE approval.' },
+  { ts:'15 Apr 2027, 11:30', actor:'Alex Lim (IO)', action:'Programme opened manually', detail:'Programme status changed to Open.' },
+  { ts:'10 Apr 2027, 08:00', actor:'Alex Lim (IO)', action:'Project request triggered', detail:'Request sent to AD(P&C) with response deadline 26 Apr 2027.' },
+  { ts:'05 Apr 2027, 09:00', actor:'Alex Lim (IO)', action:'Programme created', detail:'UG Internship (May–Aug 2027) created in Draft status.' }
+];
+
+// Criteria pool constants
+const NATIONALITIES = ['Singaporean', 'Singaporean PR', 'Foreigner'];
+const INTERNSHIP_CATS = ['Undergraduate', 'Polytechnic', 'JC', 'Post JC/Poly', 'YDSP', 'DSTA UG Scholars', 'DSTA Merit Scholars'];
+const YEAR_OPTIONS = ['Year 1', 'Year 2', 'Year 3', 'Year 4'];
+
+// Structured criteria — null means not configured for that bucket
+let hardCriteria = {
+  nationality: ['Singaporean', 'Singaporean PR'],
+  internship_category: ['Undergraduate'],
+  year_of_study: '2',   // minimum year number as string
+  gpa: null,
+  subject_grades: null
+};
+let softCriteria = {
+  nationality: null,
+  internship_category: null,
+  year_of_study: null,
+  gpa: '3.5',
+  subject_grades: 'B3 or better in at least 2 relevant H2 subjects'
+};
+
+let currentProg = 'ug';
+let currentPage = 'dashboard';
+
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+function navigate(page) {
+  currentPage = page;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pageEl = document.getElementById('page-' + page);
+  if (pageEl) pageEl.classList.add('active');
+
+  const titles = {
+    dashboard:'Dashboard', programmes:'Programmes', projects:'Projects',
+    applications:'Applications', criteria:'Eligibility Criteria',
+    auditlog:'Audit Log', settings:'Programme Settings',
+    'create-programme':'Create New Programme', 'project-flow':'Project Request Workflow'
+  };
+  document.getElementById('pageTitle').textContent = titles[page] || page;
+
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navKeys = ['dashboard','programmes','projects','applications','criteria','auditlog','settings'];
+  if (navKeys.includes(page)) document.getElementById('nav-' + page)?.classList.add('active');
+
+  renderTopbarActions(page);
+  renderPage(page);
+}
+
+function renderTopbarActions(page) {
+  const el = document.getElementById('topbarActions');
+  if (page === 'programmes') {
+    el.innerHTML = `<button class="btn btn-primary" onclick="startCreateProgramme()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      New Programme</button>`;
+  } else if (page === 'projects') {
+    el.innerHTML = `<button class="btn btn-primary" onclick="startProjectFlow()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Trigger Project Request</button>`;
+  } else if (page === 'criteria') {
+    el.innerHTML = `<button class="btn btn-secondary btn-sm" onclick="showCriteriaModal('hard')">Edit Hard Criteria</button>
+    <button class="btn btn-secondary btn-sm" onclick="showCriteriaModal('soft')">Edit Soft Criteria</button>`;
+  } else { el.innerHTML = ''; }
+}
+
+// ═══════════════════════════════════════════════════
+// PROGRAMME SWITCHER
+// ═══════════════════════════════════════════════════
+function switchProgramme(val) {
+  currentProg = val;
+  const p = PROGRAMMES[val];
+  const pill = document.getElementById('progStatusPill');
+  pill.textContent = p.status;
+  pill.className = 'pill ' + (STATUS_PILL[p.status] || 'pill-draft');
+  updateProjBadge();
+  renderPage(currentPage);
+}
+
+function updateProjBadge() {
+  const badge = document.getElementById('projBadge');
+  const count = currentProg === 'ug' ? projects.filter(p => p.status === 'Rejected').length : 0;
+  if (count > 0) { badge.textContent = count; badge.style.display = 'inline'; }
+  else { badge.style.display = 'none'; }
+}
+
+// ═══════════════════════════════════════════════════
+// PAGE RENDER DISPATCHER
+// ═══════════════════════════════════════════════════
+function renderPage(page) {
+  const map = {
+    dashboard: renderDashboard,
+    programmes: renderProgrammes,
+    projects: renderProjects,
+    applications: renderApplications,
+    criteria: renderCriteria,
+    auditlog: renderAuditLog,
+    settings: renderSettings
+  };
+  if (map[page]) map[page]();
+}
+
+// ═══════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════
+function renderDashboard() {
+  const s = PROGRAMMES[currentProg].stats;
+  const cards = [
+    { label:'Total Applications', val:s.total, cls:'' },
+    { label:'Eligible for Project Matching', val:s.eligible, cls:'blue' },
+    { label:'Interviews In Progress', val:s.interviews, cls:'amber' },
+    { label:'Successfully Matched', val:s.matched, cls:'green' },
+    { label:'Offers Made', val:s.offersMade, cls:'' },
+    { label:'Offers Accepted', val:s.offersAccepted, cls:'green' },
+    { label:'Withdrawn / Rejected', val:s.withdrawn, cls:'red' }
+  ];
+  document.getElementById('statsGrid').innerHTML = cards.map(c =>
+    `<div class="stat-card ${c.cls}">
+      <div class="stat-label">${c.label}</div>
+      <div class="stat-value">${c.val.toLocaleString()}</div>
+    </div>`).join('');
+
+  const items = PROGRAMMES[currentProg].outstanding;
+  if (!items.length) {
+    document.getElementById('outstandingList').innerHTML =
+      `<div class="empty-state"><div class="empty-icon">✅</div>
+      <div class="empty-title">All clear</div>
+      <div class="empty-text">No outstanding items for this programme</div></div>`;
+  } else {
+    document.getElementById('outstandingList').innerHTML = items.map(item =>
+      `<div class="outstanding-item">
+        <div class="oi-icon ${item.type}">${item.icon}</div>
+        <div class="oi-body">
+          <div class="oi-title">${item.title}</div>
+          <div class="oi-desc">${item.desc}</div>
+        </div>
+        ${item.action ? `<button class="btn btn-secondary btn-sm" onclick="navigate('${item.page}')">${item.action}</button>` : ''}
+      </div>`).join('');
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// PROGRAMMES
+// ═══════════════════════════════════════════════════
+let progTab = 'mine';
+function renderProgrammes() {
+  const el = document.getElementById('page-programmes');
+  el.innerHTML = `
+    <div class="tabs">
+      <div class="tab ${progTab==='mine'?'active':''}" onclick="setProgTab('mine',this)">My Programmes</div>
+      <div class="tab ${progTab==='all'?'active':''}" onclick="setProgTab('all',this)">All Programmes</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Programme</th><th>Category</th><th>Cycle</th><th>Status</th><th>Opening Trigger</th><th></th></tr></thead>
+        <tbody>
+          ${Object.entries(PROGRAMMES).map(([id, p]) => {
+            const isMine = p.category === 'Undergraduate';
+            const hidden = progTab === 'mine' && !isMine ? 'style="display:none"' : '';
+            return `<tr ${hidden}>
+              <td class="fw500">${p.name} ${isMine ? '<span style="font-size:10px;background:#dbeafe;color:#1d4ed8;padding:2px 7px;border-radius:10px;margin-left:5px">Mine</span>' : ''}</td>
+              <td>${p.category}</td>
+              <td style="color:#6b7280">${p.cycle}</td>
+              <td><span class="pill ${STATUS_PILL[p.status]||'pill-draft'}">${p.status}</span></td>
+              <td>${p.trigger}</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="jumpToProgramme('${id}')">View</button></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+function setProgTab(tab) {
+  progTab = tab;
+  renderProgrammes();
+}
+function jumpToProgramme(id) {
+  document.getElementById('programmeSwitcher').value = id;
+  switchProgramme(id);
+  navigate('dashboard');
+}
+
+// ═══════════════════════════════════════════════════
+// PROJECTS
+// ═══════════════════════════════════════════════════
+let projTab = 'all';
+function renderProjects() {
+  const el = document.getElementById('page-projects');
+  const rejected = projects.filter(p => p.status === 'Rejected');
+  el.innerHTML = `
+    ${rejected.length ? `<div class="alert alert-danger" style="margin-bottom:18px">
+      <strong>${rejected.length} projects were rejected by DCE.</strong> Review DCE feedback below and resubmit.
+    </div>` : ''}
+    <div class="tabs">
+      <div class="tab ${projTab==='all'?'active':''}" onclick="setProjTab('all',this)">All (${projects.length})</div>
+      <div class="tab ${projTab==='rej'?'active':''}" onclick="setProjTab('rej',this)">Rejected <span style="background:#fee2e2;color:#991b1b;padding:1px 6px;border-radius:10px;font-size:10px;margin-left:3px">${rejected.length}</span></div>
+      <div class="tab ${projTab==='pend'?'active':''}" onclick="setProjTab('pend',this)">Pending DCE</div>
+      <div class="tab ${projTab==='appr'?'active':''}" onclick="setProjTab('appr',this)">Approved / Active</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Project Title</th><th>Mentor</th><th>Division</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          ${projects.map(p => {
+            const show = projTab === 'all' ||
+              (projTab === 'rej' && p.status === 'Rejected') ||
+              (projTab === 'pend' && p.status === 'Pending DCE Approval') ||
+              (projTab === 'appr' && ['Approved','Active','Filled'].includes(p.status));
+            const hidden = show ? '' : 'style="display:none"';
+            const actionBtn = p.status === 'Rejected'
+              ? `<button class="btn btn-danger btn-sm" onclick="showResubmitModal('${p.id}')">Resubmit</button>`
+              : p.status === 'Pending DCE Approval'
+              ? `<span style="font-size:11.5px;color:#9ca3af">Awaiting DCE</span>`
+              : `<button class="btn btn-secondary btn-sm">View</button>`;
+            return `
+              <tr ${hidden} class="proj-row" data-status="${p.status}">
+                <td class="mono">${p.id}</td>
+                <td class="fw500">${p.title}</td>
+                <td>${p.mentor}</td>
+                <td style="color:#6b7280">${p.division}</td>
+                <td><span class="pill ${PROJ_STATUS_PILL[p.status]||'pill-draft'}">${p.status}</span></td>
+                <td>${actionBtn}</td>
+              </tr>
+              ${p.dceComment && show ? `<tr class="dce-feedback-row" data-status="${p.status}">
+                <td colspan="6">
+                  <span style="font-size:10.5px;font-weight:700;color:#991b1b;text-transform:uppercase;letter-spacing:0.5px">DCE Feedback: </span>
+                  <span style="font-size:12px;color:#7f1d1d">${p.dceComment}</span>
+                </td>
+              </tr>` : ''}`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+function setProjTab(tab) {
+  projTab = tab;
+  renderProjects();
+}
+
+// ═══════════════════════════════════════════════════
+// APPLICATIONS
+// ═══════════════════════════════════════════════════
+const APP_STATUS_PILL = {
+  'Eligible':'pill-approved','Screening':'pill-review','Rejected':'pill-rejected',
+  'Interview':'pill-pending','Matched':'pill-active','Offer Made':'pill-ready','Withdrawn':'pill-closed'
+};
+function renderApplications() {
+  const el = document.getElementById('page-applications');
+  el.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>App ID</th><th>Name</th><th>University</th><th>Course</th><th>GPA</th><th>Nationality</th><th>Area of Interest</th><th>Status</th></tr></thead>
+        <tbody>
+          ${APPLICATIONS.map(a => `
+            <tr>
+              <td class="mono">${a.id}</td>
+              <td class="fw500">${a.name}</td>
+              <td>${a.uni}</td>
+              <td>${a.course}</td>
+              <td>${a.gpa}</td>
+              <td>${a.nation}</td>
+              <td>${a.interest}</td>
+              <td><span class="pill ${APP_STATUS_PILL[a.status]||'pill-draft'}">${a.status}</span></td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// CRITERIA
+// ═══════════════════════════════════════════════════
+// ─── Criteria pool definition ───────────────────────
+const CRITERIA_POOL = [
+  { key: 'nationality',          label: 'Nationality' },
+  { key: 'internship_category',  label: 'Internship Category' },
+  { key: 'year_of_study',        label: 'Year of Study' },
+  { key: 'gpa',                  label: 'GPA' },
+  { key: 'subject_grades',       label: 'Subject Grades' }
+];
+
+function formatCriteriaRows(criteria, type) {
+  const tagColor = type === 'hard' ? { bg:'#fef2f2', fg:'#991b1b' } : { bg:'#eff6ff', fg:'#1e40af' };
+  const active = CRITERIA_POOL.filter(c => criteria[c.key] != null);
+  if (!active.length) return `<div style="font-size:12.5px;color:#9ca3af;padding:6px 0">No criteria configured</div>`;
+  return active.map(c => {
+    const val = criteria[c.key];
+    let display = '';
+    if (c.key === 'nationality' || c.key === 'internship_category') {
+      display = (val||[]).map(v => `<span style="background:${tagColor.bg};color:${tagColor.fg};padding:3px 9px;border-radius:20px;font-size:12px;font-weight:500">${v}</span>`).join(' ');
+    } else if (c.key === 'year_of_study') {
+      display = `<span style="background:${tagColor.bg};color:${tagColor.fg};padding:3px 9px;border-radius:20px;font-size:12px;font-weight:500">Minimum Year ${val}</span>`;
+    } else if (c.key === 'gpa') {
+      display = `<span style="background:${tagColor.bg};color:${tagColor.fg};padding:3px 9px;border-radius:20px;font-size:12px;font-weight:500">Minimum ${val}</span>`;
+    } else {
+      display = `<span style="font-size:12.5px;color:#374151">${val}</span>`;
+    }
+    return `<div style="display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #f4f6fb">
+      <div style="min-width:130px;font-size:12px;font-weight:600;color:#6b7280;padding-top:3px">${c.label}</div>
+      <div style="flex:1;display:flex;flex-wrap:wrap;gap:5px;align-items:center">${display}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderCriteria() {
+  const el = document.getElementById('page-criteria');
+  el.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Hard Criteria</div>
+          <button class="btn btn-secondary btn-sm" onclick="showCriteriaModal('hard')">Edit</button>
+        </div>
+        <p style="font-size:11.5px;color:#6b7280;margin-bottom:10px">Mandatory eligibility rules — applicants not meeting these are auto-rejected.</p>
+        ${formatCriteriaRows(hardCriteria, 'hard')}
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Soft Criteria</div>
+          <button class="btn btn-secondary btn-sm" onclick="showCriteriaModal('soft')">Edit</button>
+        </div>
+        <p style="font-size:11.5px;color:#6b7280;margin-bottom:10px">Preferred but flexible — used to rank applicants in screening.</p>
+        ${formatCriteriaRows(softCriteria, 'soft')}
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// AUDIT LOG
+// ═══════════════════════════════════════════════════
+function renderAuditLog() {
+  const el = document.getElementById('page-auditlog');
+  el.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Details</th></tr></thead>
+        <tbody>
+          ${AUDIT_LOG.map(l=>`
+            <tr>
+              <td class="mono" style="white-space:nowrap">${l.ts}</td>
+              <td class="fw500" style="white-space:nowrap">${l.actor}</td>
+              <td>${l.action}</td>
+              <td style="font-size:12px;color:#6b7280">${l.detail}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════════════════
+function renderSettings() {
+  const p = PROGRAMMES[currentProg];
+  document.getElementById('page-settings').innerHTML = `
+    <div class="card" style="max-width:580px">
+      <div class="card-header">
+        <div class="card-title">Programme Configuration</div>
+        <span class="pill ${STATUS_PILL[p.status]||'pill-draft'}">${p.status}</span>
+      </div>
+      <div class="form-group"><label class="form-label">Programme Name</label><input class="form-input" value="${p.name}" readonly></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Internship Category</label><input class="form-input" value="${p.category}" readonly></div>
+        <div class="form-group"><label class="form-label">Cycle</label><input class="form-input" value="${p.cycle}" readonly></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Opening Trigger</label>
+        <select class="form-input">
+          <option ${p.trigger==='Manual'?'selected':''}>Manual</option>
+          <option ${p.trigger==='Auto'?'selected':''}>Auto (opens once all projects DCE-approved)</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="showToast('Settings saved successfully')">Save Changes</button>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// CREATE PROGRAMME FLOW
+// ═══════════════════════════════════════════════════
+let cpStep = 1;
+const _cpEmpty = () => ({ nationality:null, internship_category:null, year_of_study:null, gpa:null, subject_grades:null });
+let cpHardState = _cpEmpty();
+let cpSoftState = _cpEmpty();
+
+function startCreateProgramme() {
+  cpStep = 1;
+  cpHardState = _cpEmpty();
+  cpSoftState = _cpEmpty();
+  navigate('create-programme');
+}
+
+// Sync cp inline criteria inputs to state before re-render
+function _syncCPState(type) {
+  const state = type === 'hard' ? cpHardState : cpSoftState;
+  const sfx = type === 'hard' ? 'h' : 's';
+  if (state.nationality != null)
+    state.nationality = [...document.querySelectorAll(`input[name="cp_nat_${sfx}"]:checked`)].map(e => e.value);
+  if (state.internship_category != null)
+    state.internship_category = [...document.querySelectorAll(`input[name="cp_cat_${sfx}"]:checked`)].map(e => e.value);
+  const yrEl = document.getElementById(`cp_year_${sfx}`);
+  if (yrEl) state.year_of_study = yrEl.value || null;
+  const gpaEl = document.getElementById(`cp_gpa_${sfx}`);
+  if (gpaEl) state.gpa = gpaEl.value.trim() || null;
+  const grEl = document.getElementById(`cp_grades_${sfx}`);
+  if (grEl) state.subject_grades = grEl.value.trim() || null;
+}
+
+function _cpCritInput(c, type) {
+  const sfx = type === 'hard' ? 'h' : 's';
+  const state = type === 'hard' ? cpHardState : cpSoftState;
+  const val = state[c.key];
+  if (c.key === 'nationality')
+    return `<div style="display:flex;flex-wrap:wrap;gap:12px">` +
+      NATIONALITIES.map(n => `<label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-size:12.5px">
+        <input type="checkbox" name="cp_nat_${sfx}" value="${n}" ${(val||[]).includes(n)?'checked':''}> ${n}</label>`).join('') + `</div>`;
+  if (c.key === 'internship_category')
+    return `<div style="display:flex;flex-wrap:wrap;gap:10px">` +
+      INTERNSHIP_CATS.map(cat => `<label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-size:12.5px">
+        <input type="checkbox" name="cp_cat_${sfx}" value="${cat}" ${(val||[]).includes(cat)?'checked':''}> ${cat}</label>`).join('') + `</div>`;
+  if (c.key === 'year_of_study')
+    return `<div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:12.5px;color:#6b7280">Minimum</span>
+      <select class="form-input" id="cp_year_${sfx}" style="max-width:180px">
+        ${['1','2','3','4'].map(v => `<option value="${v}" ${val===v?'selected':''}>Year ${v}</option>`).join('')}
+      </select></div>`;
+  if (c.key === 'gpa')
+    return `<div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:12.5px;color:#6b7280">Minimum</span>
+      <input type="number" class="form-input" id="cp_gpa_${sfx}" value="${val||''}" step="0.1" min="0" max="5" placeholder="e.g. 3.5" style="width:90px">
+    </div>`;
+  if (c.key === 'subject_grades')
+    return `<input class="form-input" id="cp_grades_${sfx}" value="${val||''}" placeholder="e.g. B3 or better in at least 2 H2 subjects">`;
+  return '';
+}
+
+function cpAddCrit(type, key) {
+  _syncCPState(type);
+  const defaults = { nationality:['Singaporean'], internship_category:['Undergraduate'], year_of_study:'2', gpa:'3.5', subject_grades:'' };
+  const state = type === 'hard' ? cpHardState : cpSoftState;
+  state[key] = defaults[key];
+  renderCPStep();
+}
+
+function cpRemoveCrit(type, key) {
+  _syncCPState(type);
+  const state = type === 'hard' ? cpHardState : cpSoftState;
+  state[key] = null;
+  renderCPStep();
+}
+
+function renderCreateProgramme() {
+  const steps = ['Programme Details', 'Eligibility Criteria', 'Review & Confirm'];
+  const el = document.getElementById('page-create-programme');
+  el.innerHTML = `
+    <div class="breadcrumb">
+      <a onclick="navigate('programmes')">Programmes</a> › <span>Create New Programme</span>
+    </div>
+    <div class="stepper">
+      ${steps.map((s, i) => `
+        ${i > 0 ? '<div class="step-connector"></div>' : ''}
+        <div class="step">
+          <div class="step-num ${cpStep > i+1 ? 'done' : cpStep === i+1 ? 'active' : 'idle'}">${cpStep > i+1 ? '✓' : i+1}</div>
+          <div class="step-label ${cpStep > i+1 ? 'done' : cpStep === i+1 ? 'active' : 'idle'}">${s}</div>
+        </div>`).join('')}
+    </div>
+    <div style="max-width:600px" id="cpContent"></div>`;
+  renderCPStep();
+}
+
+function renderCPStep() {
+  const content = document.getElementById('cpContent');
+  if (cpStep === 1) content.innerHTML = `
+    <div class="card">
+      <div class="card-title" style="margin-bottom:18px">Programme Details</div>
+      <div class="form-group">
+        <label class="form-label">Programme Name <span class="required">*</span></label>
+        <input class="form-input" id="cpName" placeholder="e.g. UG Internship (Aug–Nov 2027)">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Internship Category <span class="required">*</span></label>
+          <select class="form-input" id="cpCat"><option>Undergraduate</option><option>Junior College</option><option>Polytechnic</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Internship Cycle <span class="required">*</span></label>
+          <input class="form-input" id="cpCycle" placeholder="e.g. UG Cycle 2027">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Start Date <span class="required">*</span></label><input class="form-input" type="date"></div>
+        <div class="form-group"><label class="form-label">End Date <span class="required">*</span></label><input class="form-input" type="date"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Opening Trigger <span class="required">*</span></label>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:10px;border:1px solid #d5dae4;border-radius:8px" id="trigManualWrap">
+            <input type="radio" name="cpTrigger" value="manual" checked style="margin-top:2px" onclick="highlightTrigger('manual')">
+            <div><div style="font-size:13px;font-weight:500">Manual</div><div style="font-size:12px;color:#6b7280">IO opens the programme manually at a chosen time</div></div>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:10px;border:1px solid #d5dae4;border-radius:8px" id="trigAutoWrap">
+            <input type="radio" name="cpTrigger" value="auto" style="margin-top:2px" onclick="highlightTrigger('auto')">
+            <div><div style="font-size:13px;font-weight:500">Auto</div><div style="font-size:12px;color:#6b7280">System opens automatically once all projects are DCE-approved</div></div>
+          </label>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+        <button class="btn btn-secondary" onclick="navigate('programmes')">Cancel</button>
+        <button class="btn btn-primary" onclick="cpNext()">Next: Criteria Setup →</button>
+      </div>
+    </div>`;
+  else if (cpStep === 2) {
+    content.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:16px">
+      ${['hard','soft'].map(type => {
+        const isH = type === 'hard';
+        const state = isH ? cpHardState : cpSoftState;
+        const active   = CRITERIA_POOL.filter(c => state[c.key] != null);
+        const inactive = CRITERIA_POOL.filter(c => state[c.key] == null);
+        const activeHTML = active.length
+          ? active.map(c => `
+              <div style="padding:12px 14px;border-bottom:1px solid #f1f3f7;display:flex;align-items:flex-start;gap:10px">
+                <div style="flex:1">
+                  <div style="font-size:12.5px;font-weight:600;color:#374151;margin-bottom:7px">${c.label}</div>
+                  ${_cpCritInput(c, type)}
+                </div>
+                <button onclick="cpRemoveCrit('${type}','${c.key}')" style="background:none;border:1px solid #fca5a5;color:#dc2626;border-radius:6px;padding:3px 9px;font-size:11.5px;cursor:pointer;flex-shrink:0;margin-top:2px">Remove</button>
+              </div>`).join('')
+          : `<div style="padding:14px;font-size:12.5px;color:#9ca3af;text-align:center">No criteria added. Pick from the pool below.</div>`;
+        const poolHTML = inactive.length
+          ? `<div style="padding:11px 14px;background:#f8fafc;border-top:2px dashed #e5e9f0">
+              <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#9ca3af;margin-bottom:7px">Add from criteria pool</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                ${inactive.map(c => `<button class="btn btn-secondary btn-sm" onclick="cpAddCrit('${type}','${c.key}')">+ ${c.label}</button>`).join('')}
+              </div>
+            </div>` : '';
+        return `<div class="card" style="padding:0;overflow:hidden">
+          <div style="padding:14px 16px;border-bottom:1px solid #e5e9f0;display:flex;align-items:center;gap:8px">
+            <div>
+              <div style="font-size:13px;font-weight:600">${isH ? 'Hard Criteria' : 'Soft Criteria'}</div>
+              <div style="font-size:11.5px;color:#6b7280;margin-top:2px">${isH ? 'Mandatory — applicants not meeting these are auto-rejected' : 'Preferred — used to rank applicants in screening'}</div>
+            </div>
+          </div>
+          <div id="cp-${type}-criteria">${activeHTML}${poolHTML}</div>
+        </div>`;
+      }).join('')}
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+        <button class="btn btn-secondary" onclick="cpPrev()">← Back</button>
+        <button class="btn btn-primary" onclick="cpNext()">Next: Review →</button>
+      </div>
+    </div>`;
+  }
+  else content.innerHTML = `
+    <div class="card">
+      <div class="card-title" style="margin-bottom:18px">Review & Confirm</div>
+      <div class="alert alert-info">Programme will be created in <strong>Draft</strong> status. You can configure further before triggering a project request.</div>
+      ${[
+        ['Programme Name','UG Internship (Aug–Nov 2027)'],
+        ['Category','Undergraduate'],
+        ['Cycle','UG Cycle 2027'],
+        ['Duration','Aug 2027 – Nov 2027'],
+        ['Opening Trigger','Manual'],
+        ['Hard Criteria', CRITERIA_POOL.filter(c=>cpHardState[c.key]!=null).length + ' criteria configured'],
+        ['Soft Criteria', CRITERIA_POOL.filter(c=>cpSoftState[c.key]!=null).length + ' criteria configured']
+      ].map(([k,v])=>`
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f1f3f7">
+          <span style="font-size:13px;color:#6b7280">${k}</span>
+          <span style="font-size:13px;font-weight:500">${v}</span>
+        </div>`).join('')}
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px">
+        <button class="btn btn-secondary" onclick="cpPrev()">← Back</button>
+        <button class="btn btn-success" onclick="cpDone()">✓ Create Programme</button>
+      </div>
+    </div>`;
+}
+
+function highlightTrigger(val) {
+  document.getElementById('trigManualWrap').style.borderColor = val==='manual' ? '#0d2d4f' : '#d5dae4';
+  document.getElementById('trigAutoWrap').style.borderColor = val==='auto' ? '#0d2d4f' : '#d5dae4';
+}
+function cpNext() {
+  if (cpStep === 2) { _syncCPState('hard'); _syncCPState('soft'); }
+  cpStep = Math.min(3, cpStep+1); renderCPStep();
+}
+function cpPrev() {
+  if (cpStep === 2) { _syncCPState('hard'); _syncCPState('soft'); }
+  cpStep = Math.max(1, cpStep-1); renderCPStep();
+}
+function cpDone() { showSuccessModal('Programme Created!', 'UG Internship (Aug–Nov 2027) has been created in Draft status.', 'programmes'); }
+
+// ═══════════════════════════════════════════════════
+// PROJECT FLOW
+// ═══════════════════════════════════════════════════
+let pfStep = 1;
+let dceState = {};
+function startProjectFlow() {
+  pfStep = 1; dceState = {};
+  navigate('project-flow');
+}
+
+function renderProjectFlow() {
+  const steps = ['IO Triggers Request', 'AD(P&C) Uploads Projects', 'IO Reviews & Routes', 'DCE Approval'];
+  const el = document.getElementById('page-project-flow');
+  el.innerHTML = `
+    <div class="breadcrumb">
+      <a onclick="navigate('projects')">Projects</a> › <span>Project Request Workflow</span>
+    </div>
+    <div class="stepper">
+      ${steps.map((s,i) => `
+        ${i > 0 ? '<div class="step-connector"></div>' : ''}
+        <div class="step">
+          <div class="step-num ${pfStep>i+1?'done':pfStep===i+1?'active':'idle'}">${pfStep>i+1?'✓':i+1}</div>
+          <div class="step-label ${pfStep>i+1?'done':pfStep===i+1?'active':'idle'}">${s}</div>
+        </div>`).join('')}
+    </div>
+    <div style="max-width:640px" id="pfContent"></div>`;
+  renderPFStep();
+}
+
+const PF_PROJECTS = [
+  { title:'Data Analytics for Policy Research', mentor:'Dr. Tan Wei Ming', division:'Research & Analytics' },
+  { title:'Digital Transformation Strategy', mentor:'Ms. Rachel Ng', division:'Digital Office' },
+  { title:'HR Process Automation', mentor:'Mr. Kevin Lau', division:'People & Culture' }
+];
+
+function renderPFStep() {
+  const content = document.getElementById('pfContent');
+  if (pfStep === 1) content.innerHTML = `
+    <div class="card">
+      <div class="card-title" style="margin-bottom:4px">Trigger Project Request to AD(P&C)</div>
+      <p style="font-size:12px;color:#6b7280;margin-bottom:16px">Request AD(P&C) to compile and upload approved projects with mentor details</p>
+      <div class="alert alert-info">PC Heads will be notified automatically when this request is triggered.</div>
+      <div class="form-group"><label class="form-label">Programme <span class="required">*</span></label><input class="form-input" value="${PROGRAMMES[currentProg].name}" readonly></div>
+      <div class="form-group">
+        <label class="form-label">Response Deadline for AD(P&C) <span class="required">*</span></label>
+        <input class="form-input" type="date" value="2027-05-10">
+        <p class="form-hint">AD(P&C) will receive auto-reminders before this deadline</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Auto-Reminder Schedule</label>
+        <select class="form-input">
+          <option>7 days before, 3 days before, 1 day before</option>
+          <option>3 days before, 1 day before</option>
+          <option>1 day before only</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Notes to AD(P&C) (Optional)</label><textarea class="form-input" rows="2" placeholder="Any specific instructions for this cycle..."></textarea></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn btn-secondary" onclick="navigate('projects')">Cancel</button>
+        <button class="btn btn-primary" onclick="pfNext()">Send Request →</button>
+      </div>
+    </div>`;
+  else if (pfStep === 2) content.innerHTML = `
+    <div class="card">
+      <div class="card-title" style="margin-bottom:4px">AD(P&C) — Upload Approved Project List</div>
+      <p style="font-size:12px;color:#6b7280;margin-bottom:16px">Simulating AD(P&C) view — uploading approved projects with mandatory attachments</p>
+      <div class="alert alert-warning"><strong>Request from Alex Lim (IO).</strong> Response deadline: <strong>10 May 2027</strong>. Ensure PC Head approval and security clearance are attached.</div>
+      ${PF_PROJECTS.map(p=>`
+        <div style="background:#f8fafc;border:1px solid #e5e9f0;border-radius:8px;padding:12px 14px;margin-bottom:8px">
+          <div class="fw500" style="font-size:13px">${p.title}</div>
+          <div style="font-size:12px;color:#6b7280;margin-top:2px">${p.mentor} · ${p.division}</div>
+        </div>`).join('')}
+      <div class="form-group" style="margin-top:16px">
+        <label class="form-label">PC Head Approval <span class="required">*</span></label>
+        <div style="border:2px dashed #d5dae4;border-radius:8px;padding:18px;text-align:center;cursor:pointer;font-size:13px;color:#6b7280" onclick="simUpload(this,'✅ PC_Head_Approval_May2027.pdf attached')">📎 Click to attach PC Head approval email</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Security Clearance <span class="required">*</span></label>
+        <div style="border:2px dashed #d5dae4;border-radius:8px;padding:18px;text-align:center;cursor:pointer;font-size:13px;color:#6b7280" onclick="simUpload(this,'✅ Security_Clearance_May2027.pdf attached')">🔒 Click to attach security clearance document</div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn btn-secondary" onclick="pfPrev()">← Back</button>
+        <button class="btn btn-primary" onclick="pfNext()">Submit Project List →</button>
+      </div>
+    </div>`;
+  else if (pfStep === 3) content.innerHTML = `
+    <div class="card">
+      <div class="card-title" style="margin-bottom:4px">IO Review — Route to DCE</div>
+      <p style="font-size:12px;color:#6b7280;margin-bottom:16px">Review the uploaded project list and attachments, then route to DCE for approval</p>
+      <div class="alert alert-success">AD(P&C) submitted 3 projects on 24 Apr 2027. All mandatory attachments received.</div>
+      ${PF_PROJECTS.map(p=>`
+        <div style="background:#f8fafc;border:1px solid #e5e9f0;border-radius:8px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div class="fw500" style="font-size:13px">${p.title}</div>
+            <div style="font-size:12px;color:#6b7280;margin-top:2px">${p.mentor} · ${p.division}</div>
+          </div>
+          <button class="btn btn-secondary btn-sm">View Details</button>
+        </div>`).join('')}
+      <div style="background:#f8fafc;border-radius:8px;padding:12px 14px;margin-top:12px;margin-bottom:4px">
+        <div style="font-size:11.5px;font-weight:600;color:#374151;margin-bottom:8px">Attached Documents</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span style="font-size:12px;background:white;border:1px solid #d5dae4;padding:5px 10px;border-radius:6px">📎 PC_Head_Approval_May2027.pdf</span>
+          <span style="font-size:12px;background:white;border:1px solid #d5dae4;padding:5px 10px;border-radius:6px">🔒 Security_Clearance_May2027.pdf</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+        <button class="btn btn-secondary" onclick="pfPrev()">← Back</button>
+        <button class="btn btn-primary" onclick="pfNext()">Route to DCE for Approval →</button>
+      </div>
+    </div>`;
+  else content.innerHTML = `
+    <div class="card">
+      <div class="card-title" style="margin-bottom:4px">DCE Approval</div>
+      <p style="font-size:12px;color:#6b7280;margin-bottom:16px">Simulating DCE view — approve or reject projects individually or in batch</p>
+      <div class="alert alert-info">3 projects submitted by Alex Lim (IO) on 24 Apr 2027 pending your review.</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        <button class="btn btn-success btn-sm" onclick="batchDCE('approve')">✓ Approve All</button>
+        <button class="btn btn-danger btn-sm" onclick="batchDCE('reject')">✗ Reject All</button>
+      </div>
+      ${PF_PROJECTS.map((p,i) => `
+        <div style="border:1px solid #e5e9f0;border-radius:9px;padding:14px;margin-bottom:10px" id="dce-card-${i}">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <div>
+              <div class="fw500" style="font-size:13px">${p.title}</div>
+              <div style="font-size:12px;color:#6b7280;margin-top:2px">${p.mentor} · ${p.division}</div>
+            </div>
+            <div style="display:flex;gap:6px" id="dce-btns-${i}">
+              <button class="btn btn-success btn-sm" onclick="dceAction(${i},'approve')">Approve</button>
+              <button class="btn btn-danger btn-sm" onclick="dceAction(${i},'reject')">Reject</button>
+            </div>
+          </div>
+          <div id="dce-reject-form-${i}" style="display:none;margin-top:8px">
+            <textarea class="form-input" rows="2" id="dce-reason-${i}" placeholder="Enter rejection reason..."></textarea>
+            <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:6px">
+              <button class="btn btn-secondary btn-xs" onclick="cancelDCEReject(${i})">Cancel</button>
+              <button class="btn btn-danger btn-xs" onclick="confirmDCEReject(${i})">Confirm Rejection</button>
+            </div>
+          </div>
+          <div id="dce-result-${i}" style="display:none"></div>
+        </div>`).join('')}
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+        <button class="btn btn-secondary" onclick="pfPrev()">← Back</button>
+        <button class="btn btn-primary" onclick="pfDone()">Complete</button>
+      </div>
+    </div>`;
+}
+
+function simUpload(el, msg) { el.innerHTML = msg; el.style.color = '#059669'; el.style.borderColor = '#6ee7b7'; }
+function pfNext() { pfStep = Math.min(4, pfStep+1); renderProjectFlow(); }
+function pfPrev() { pfStep = Math.max(1, pfStep-1); renderProjectFlow(); }
+function pfDone() { pfStep = 1; showSuccessModal('Workflow Complete', 'Project approval workflow completed. Approved projects are now active; rejected projects returned to IO.', 'projects'); }
+
+function dceAction(i, type) {
+  if (type === 'approve') {
+    document.getElementById('dce-btns-'+i).style.display = 'none';
+    document.getElementById('dce-result-'+i).style.display = 'block';
+    document.getElementById('dce-result-'+i).innerHTML = '<span class="pill pill-approved">✓ Approved</span>';
+    dceState[i] = 'approved';
+  } else {
+    document.getElementById('dce-btns-'+i).style.display = 'none';
+    document.getElementById('dce-reject-form-'+i).style.display = 'block';
+  }
+}
+function cancelDCEReject(i) {
+  document.getElementById('dce-btns-'+i).style.display = 'flex';
+  document.getElementById('dce-reject-form-'+i).style.display = 'none';
+}
+function confirmDCEReject(i) {
+  const reason = document.getElementById('dce-reason-'+i).value.trim() || 'No reason provided';
+  document.getElementById('dce-reject-form-'+i).style.display = 'none';
+  document.getElementById('dce-result-'+i).style.display = 'block';
+  document.getElementById('dce-result-'+i).innerHTML = `<span class="pill pill-rejected">✗ Rejected</span> <span style="font-size:12px;color:#6b7280;margin-left:8px">${reason}</span>`;
+  dceState[i] = 'rejected';
+}
+function batchDCE(type) {
+  PF_PROJECTS.forEach((_,i) => {
+    if (!dceState[i]) dceAction(i, type);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// MODALS
+// ═══════════════════════════════════════════════════
+function showModal(html) {
+  document.getElementById('modalRoot').innerHTML =
+    `<div class="modal-overlay" onclick="if(event.target===this)closeModal()"><div class="modal">${html}</div></div>`;
+}
+function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
+
+function showSuccessModal(title, msg, returnPage) {
+  showModal(`
+    <div style="text-align:center;padding:20px 0">
+      <div style="font-size:52px;margin-bottom:14px">✅</div>
+      <div style="font-size:17px;font-weight:700;margin-bottom:8px">${title}</div>
+      <div style="font-size:13px;color:#6b7280;margin-bottom:24px;line-height:1.5">${msg}</div>
+      <button class="btn btn-primary" onclick="closeModal();navigate('${returnPage||'dashboard'}')">Done</button>
+    </div>`);
+}
+
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#1a1a2e;color:white;padding:12px 18px;border-radius:8px;font-size:13px;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2)';
+  t.textContent = '✓ ' + msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2800);
+}
+
+// RESUBMIT MODAL
+function showResubmitModal(projId) {
+  const p = projects.find(x => x.id === projId);
+  showModal(`
+    <div class="modal-title">Resubmit Project to DCE</div>
+    <div class="modal-subtitle">${p.title}</div>
+    <div class="alert alert-danger"><strong>DCE Rejection Feedback:</strong><br>${p.dceComment}</div>
+    <div class="form-group"><label class="form-label">Project Title</label><input class="form-input" value="${p.title}"></div>
+    <div class="form-group"><label class="form-label">Division</label><input class="form-input" value="${p.division}"></div>
+    <div class="form-group">
+      <label class="form-label">Changes Made / Notes <span class="required">*</span></label>
+      <textarea class="form-input" rows="3" id="resubNotes" placeholder="Describe what has been changed to address DCE's feedback..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Route to</label>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="radio" name="resubRoute" checked> Resubmit directly to DCE</label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="radio" name="resubRoute"> Route to AD(P&C) first for input</label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="doResubmit('${projId}')">Resubmit →</button>
+    </div>`);
+}
+function doResubmit(projId) {
+  const notes = document.getElementById('resubNotes')?.value?.trim();
+  if (!notes) { alert('Please describe the changes made before resubmitting.'); return; }
+  const p = projects.find(x => x.id === projId);
+  p.status = 'Pending DCE Approval'; p.dceComment = null;
+  AUDIT_LOG.unshift({ ts: '24 Apr 2027, ' + new Date().toLocaleTimeString('en-SG',{hour:'2-digit',minute:'2-digit'}), actor:'Alex Lim (IO)', action:`Project ${projId} resubmitted to DCE`, detail: notes });
+  closeModal();
+  updateProjBadge();
+  renderProjects();
+  showToast('Project resubmitted to DCE successfully');
+}
+
+// ─── Criteria modal — pool-based add/remove ──────────
+let _mcs = {}; // modal criteria working state
+let _mct = ''; // 'hard' or 'soft'
+
+function showCriteriaModal(type) {
+  _mct = type;
+  _mcs = JSON.parse(JSON.stringify(type === 'hard' ? hardCriteria : softCriteria));
+  _renderCriteriaModal();
+}
+
+// Read current DOM inputs back into _mcs before any re-render
+function _syncMCS() {
+  if (_mcs.nationality != null)
+    _mcs.nationality = [...document.querySelectorAll('input[name="mc_nat"]:checked')].map(e => e.value);
+  if (_mcs.internship_category != null)
+    _mcs.internship_category = [...document.querySelectorAll('input[name="mc_cat"]:checked')].map(e => e.value);
+  const yrEl = document.getElementById('mc_year');
+  if (yrEl) _mcs.year_of_study = yrEl.value || null;
+  const gpaEl = document.getElementById('mc_gpa');
+  if (gpaEl) _mcs.gpa = gpaEl.value.trim() || null;
+  const grEl = document.getElementById('mc_grades');
+  if (grEl) _mcs.subject_grades = grEl.value.trim() || null;
+}
+
+function addCritToModal(key) {
+  _syncMCS();
+  const defaults = { nationality: ['Singaporean'], internship_category: ['Undergraduate'], year_of_study: '2', gpa: '3.5', subject_grades: '' };
+  _mcs[key] = defaults[key];
+  _renderCriteriaModal();
+}
+
+function removeCritFromModal(key) {
+  _syncMCS();
+  _mcs[key] = null;
+  _renderCriteriaModal();
+}
+
+function _critInput(c) {
+  const val = _mcs[c.key];
+  if (c.key === 'nationality')
+    return `<div style="display:flex;flex-wrap:wrap;gap:12px">` +
+      NATIONALITIES.map(n => `<label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-size:12.5px">
+        <input type="checkbox" name="mc_nat" value="${n}" ${(val||[]).includes(n)?'checked':''}> ${n}</label>`).join('') + `</div>`;
+  if (c.key === 'internship_category')
+    return `<div style="display:flex;flex-wrap:wrap;gap:10px">` +
+      INTERNSHIP_CATS.map(cat => `<label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-size:12.5px">
+        <input type="checkbox" name="mc_cat" value="${cat}" ${(val||[]).includes(cat)?'checked':''}> ${cat}</label>`).join('') + `</div>`;
+  if (c.key === 'year_of_study')
+    return `<div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:12.5px;color:#6b7280">Minimum</span>
+      <select class="form-input" id="mc_year" style="max-width:180px">
+        ${['1','2','3','4'].map(v => `<option value="${v}" ${val===v?'selected':''}>Year ${v}</option>`).join('')}
+      </select></div>`;
+  if (c.key === 'gpa')
+    return `<div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:12.5px;color:#6b7280">Minimum</span>
+      <input type="number" class="form-input" id="mc_gpa" value="${val||''}" step="0.1" min="0" max="5" placeholder="e.g. 3.5" style="width:90px">
+    </div>`;
+  if (c.key === 'subject_grades')
+    return `<input class="form-input" id="mc_grades" value="${val||''}" placeholder="e.g. B3 or better in at least 2 H2 subjects">`;
+  return '';
+}
+
+function _renderCriteriaModal() {
+  const isHard = _mct === 'hard';
+  const active   = CRITERIA_POOL.filter(c => _mcs[c.key] != null);
+  const inactive = CRITERIA_POOL.filter(c => _mcs[c.key] == null);
+
+  const activeHTML = active.length
+    ? active.map(c => `
+        <div style="padding:13px 14px;border-bottom:1px solid #f1f3f7;display:flex;align-items:flex-start;gap:10px">
+          <div style="flex:1">
+            <div style="font-size:12.5px;font-weight:600;color:#374151;margin-bottom:8px">${c.label}</div>
+            ${_critInput(c)}
+          </div>
+          <button onclick="removeCritFromModal('${c.key}')" style="background:none;border:1px solid #fca5a5;color:#dc2626;border-radius:6px;padding:3px 9px;font-size:11.5px;cursor:pointer;flex-shrink:0;margin-top:2px">Remove</button>
+        </div>`).join('')
+    : `<div style="padding:16px 14px;font-size:12.5px;color:#9ca3af;text-align:center">No criteria added. Pick from the pool below to get started.</div>`;
+
+  const poolHTML = inactive.length
+    ? `<div style="padding:12px 14px;background:#f8fafc;border-top:2px dashed #e5e9f0">
+        <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#9ca3af;margin-bottom:8px">Add from criteria pool</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          ${inactive.map(c => `<button class="btn btn-secondary btn-sm" onclick="addCritToModal('${c.key}')">+ ${c.label}</button>`).join('')}
+        </div>
+      </div>`
+    : `<div style="padding:10px 14px;background:#f0fdf4;font-size:12px;color:#15803d;border-top:1px solid #bbf7d0">All available criteria have been configured.</div>`;
+
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal" style="width:580px">
+        <div class="modal-title">Edit ${isHard ? 'Hard' : 'Soft'} Criteria</div>
+        <div class="modal-subtitle">${PROGRAMMES[currentProg].name}</div>
+        ${isHard
+          ? `<div class="alert alert-warning" style="margin-bottom:14px">
+              <strong>⚠️ 7 applicants currently in screening will be affected.</strong><br>
+              Changes apply going forward only — previously auto-rejected applicants will not be reinstated.
+            </div>`
+          : `<div class="alert alert-info" style="margin-bottom:14px">
+              Soft criteria changes trigger re-evaluation of applications in screening only. Applications beyond screening are unaffected.
+            </div>`}
+        <div style="border:1px solid #e5e9f0;border-radius:8px;overflow:hidden;margin-bottom:2px">
+          <div style="background:#f8fafc;padding:8px 14px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#6b7280;border-bottom:1px solid #e5e9f0">
+            Active Criteria
+          </div>
+          ${activeHTML}
+          ${poolHTML}
+        </div>
+        ${isHard ? `
+        <div class="form-group" style="margin-top:16px">
+          <label class="form-label">Justification <span class="required">*</span></label>
+          <textarea class="form-input" rows="3" id="criteriaJustification" placeholder="Enter mandatory justification for this mid-cycle change..."></textarea>
+          <p class="form-hint">This will be recorded in the audit log with your name and timestamp</p>
+        </div>` : '<div style="margin-top:12px"></div>'}
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="saveCriteria('${_mct}')">Save Changes</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function saveCriteria(type) {
+  _syncMCS();
+  const isHard = type === 'hard';
+  if (isHard) {
+    const j = document.getElementById('criteriaJustification')?.value?.trim();
+    if (!j) { alert('Justification is required for hard criteria changes.'); return; }
+    AUDIT_LOG.unshift({ ts: '24 Apr 2027, ' + new Date().toLocaleTimeString('en-SG',{hour:'2-digit',minute:'2-digit'}), actor:'Alex Lim (IO)', action:'Hard criteria updated', detail:'Justification: ' + j });
+  }
+  if (isHard) hardCriteria = JSON.parse(JSON.stringify(_mcs));
+  else softCriteria = JSON.parse(JSON.stringify(_mcs));
+  closeModal();
+  renderCriteria();
+  showToast(`${isHard ? 'Hard' : 'Soft'} criteria updated`);
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+// Hook create-programme and project-flow pages into renderPage
+const origRenderPage = renderPage;
+window.renderPage = function(page) {
+  if (page === 'create-programme') { renderCreateProgramme(); return; }
+  if (page === 'project-flow') { renderProjectFlow(); return; }
+  origRenderPage(page);
+};
+updateProjBadge();
+renderDashboard();
+</script>
+</body>
+</html>
+
